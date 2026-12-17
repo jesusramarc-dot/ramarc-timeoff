@@ -807,4 +807,5 @@
     if (document.visibilityState === 'visible' && S.token && S.me && (Date.now() - (S.lastLoad || 0) > 60000)) { S.cache = {}; S.me = null; S.lastLoad = Date.now(); route(); }
   });
   route();
+  setInterval(function () { var pg = (location.hash.replace(/^#\/?/, '') || 'home').split('?')[0]; if (document.visibilityState !== 'visible' || !S.token || document.querySelector('.sheet-bg') || ['home', 'approvals', 'team', 'calendar'].indexOf(pg) < 0) return; var y = window.scrollY; S.cache = {}; S.me = null; S.lastLoad = Date.now(); PAGES[pg](); setTimeout(function () { window.scrollTo(0, y); }, 600); }, 30000);
 })();
